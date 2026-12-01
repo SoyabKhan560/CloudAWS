@@ -1,0 +1,43 @@
+Part 2: Minikube 
+5. Question 13s. Pehle deployment.yaml file banao
+
+printf '%s\n' \
+'apiVersion: apps/v1' \
+'kind: Deployment' \
+'metadata:' \
+'  name: gla-student-portal' \
+'spec:' \
+'  replicas: 1' \
+'  selector:' \
+'    matchLabels:' \
+'      app: gla-student-portal' \
+'  template:' \
+'    metadata:' \
+'      labels:' \
+'        app: gla-student-portal' \
+'    spec:' \
+'      containers:' \
+'      - name: student-portal' \
+'        image: gla-soyab-student-portal:latest' \
+'        imagePullPolicy: IfNotPresent' \
+'        ports:' \
+'        - containerPort: 80' \
+> deployment.yaml
+
+
+6.Question 20. Ab service.yaml file banao
+
+printf '%s\n' \
+'apiVersion: v1' \
+'kind: Service' \
+'metadata:' \
+'  name: gla-student-portal-service' \
+'spec:' \
+'  type: ClusterIP' \
+'  selector:' \
+'    app: gla-student-portal' \
+'  ports:' \
+'  - protocol: TCP' \
+'    port: 80' \
+'    targetPort: 80' \
+> service.yaml
